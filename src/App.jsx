@@ -13,6 +13,7 @@ function App() {
   const [wishlistItems, setWishlistItems] = useState([]);
   const [isWishlistOpen, setIsWishlistOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("All Products");
   const [toast, setToast] = useState({
     message: "",
     type: "success",
@@ -43,6 +44,11 @@ function App() {
       return () => clearTimeout(timer);
     }
   }, [toast.show]);
+
+  const handleCategoryChange = (category) => {
+    setSelectedCategory(category);
+    setSearchTerm("");
+  };
 
   // Add to Cart
   const handleAddToCart = (product) => {
@@ -112,6 +118,8 @@ function App() {
         onWishlist={handleWishlist}
         wishlistItems={wishlistItems}
         searchTerm={searchTerm}
+        selectedCategory={selectedCategory}
+        onCategoryChange={handleCategoryChange}
       />
 
       <CartDrawer

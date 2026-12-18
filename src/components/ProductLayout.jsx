@@ -1,5 +1,5 @@
 import "../styles/ProductLayout.css";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ProductCard from "./ProductCard";
 import products, { categories } from "../data/product";
 
@@ -8,14 +8,19 @@ const ProductLayout = ({
   onWishlist,
   wishlistItems,
   searchTerm,
+  selectedCategory,
+  onCategoryChange,
 }) => {
   const [currentPage, setCurrentPage] = useState(1);
   const [sortBy, setSortBy] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("All Products");
   const [priceFilter, setPriceFilter] = useState("all");
   const [ratingFilter, setRatingFilter] = useState("all");
 
   const productsPerPage = 9;
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [searchTerm, selectedCategory]);
 
   const filteredProducts = products.filter((product) => {
     // Global Search
@@ -89,10 +94,7 @@ const ProductLayout = ({
             <li
               key={category}
               className={selectedCategory === category ? "active" : ""}
-              onClick={() => {
-                setSelectedCategory(category);
-                setCurrentPage(1);
-              }}
+              onClick={() => onCategoryChange(category)}
             >
               {category}
             </li>
