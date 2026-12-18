@@ -1,0 +1,57 @@
+.banner {
+  width: 100%;
+  min-height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #302052, #6546a5, #302052);
+  position: relative;
+  overflow: hidden;
+}
+
+.banner-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.breadcrumb-current {
+  color: #ffffff;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.banner-offer {
+  color: #ffd08a;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.banner-content:hover .breadcrumb-current {
+  transform: scale(1.04);
+  color: #ffd08a;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .banner {
+    min-height: 100px;
+    padding: 10px;
+  }
+
+  .breadcrumb-current {
+    font-size: 18px;
+    letter-spacing: 2px;
+  }
+
+  .banner-offer {
+    font-size: 14px;
+    letter-spacing: 3px;
+  }
+}
