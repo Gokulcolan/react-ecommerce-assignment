@@ -1,16 +1,86 @@
-# React + Vite
+# React E-Commerce Application
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A modern e-commerce web application developed using React.js. This project provides an interactive shopping experience with product browsing, filtering, sorting, cart management, and wishlist functionality.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Product Listing:** Display products with images, prices, ratings, and discount badges.
+- **Product Search:** Search products by name.
+- **Category Filtering:** Filter products based on categories.
+- **Product Sorting:** Sort products based on price and rating.
+- **Pagination:** Navigate through multiple pages of products.
+- **Shopping Cart:** Add and remove products from the cart.
+- **Wishlist:** Add and remove products from the wishlist.
+- **Product Quick View:** View product details in a modal.
+- **Responsive Design:** Optimized for desktop, tablet, and mobile devices.
+- **Interactive UI:** Smooth hover effects and user-friendly interface.
 
-## React Compiler
+## Technologies Used
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React.js
+- JavaScript (ES6+)
+- HTML5
+- CSS3
+- Lucide React Icons
+- Vite
 
-## Expanding the Oxlint configuration
+## Project Structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```text
+src/
+├── assets/
+├── components/
+│   ├── Header.jsx
+│   ├── Banner.jsx
+│   ├── ProductCard.jsx
+│   ├── ProductLayout.jsx
+│   ├── CartDrawer.jsx
+│   ├── WishlistDrawer.jsx
+│   ├── Modal.jsx
+│   └── Toast.jsx
+├── data/
+│   └── product.js
+├── styles/
+│   ├── Header.css
+│   ├── ProductCard.css
+│   ├── ProductLayout.css
+│   └── ...
+├── App.jsx
+└── main.jsx
+```
+
+## Installation and Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Gokulcolan/react-ecommerce-assignment.git
+```
+
+### 2. Navigate to the project folder
+
+```bash
+cd react-ecommerce-assignment
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Start the development server
+
+```bash
+npm run dev
+```
+
+Open the local URL displayed in your terminal to view the application.
+
+## Purpose
+
+This project was developed as part of a frontend development assignment to demonstrate React component-based architecture, reusable components, state management using React Hooks, and responsive UI development.
+
+## Author
+
+Gokulraj C
