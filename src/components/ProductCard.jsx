@@ -4,12 +4,9 @@ import Modal from "./Modal";
 import "../styles/ProductCard.css";
 
 const ProductCard = ({ product, onAddToCart, onWishlist, wishlistItems }) => {
-  const [isWishlisted, setIsWishlisted] = useState(false);
-  const [showDetails, setShowDetails] = useState(false);
 
-  const handleWishlist = () => {
-    setIsWishlisted(!isWishlisted);
-  };
+  const [showDetails, setShowDetails] = useState(false);
+  const isWishlisted = wishlistItems.some((item) => item.id === product.id);
 
   const handleView = () => {
     setShowDetails(true);
@@ -35,7 +32,6 @@ const ProductCard = ({ product, onAddToCart, onWishlist, wishlistItems }) => {
           <button
             className="action-icon"
             onClick={() => {
-              handleWishlist();
               onWishlist(product);
             }}
           >

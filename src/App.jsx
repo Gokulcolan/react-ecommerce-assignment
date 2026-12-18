@@ -13,7 +13,11 @@ function App() {
   const [wishlistItems, setWishlistItems] = useState([]);
   const [isWishlistOpen, setIsWishlistOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
-  const [toast, setToast] = useState(null);
+  const [toast, setToast] = useState({
+    message: "",
+    type: "success",
+    show: false,
+  });
 
   useEffect(() => {
     if (isCartOpen || isWishlistOpen) {
@@ -28,14 +32,17 @@ function App() {
   }, [isCartOpen, isWishlistOpen]);
 
   useEffect(() => {
-    if (toast) {
+    if (toast.show) {
       const timer = setTimeout(() => {
-        setToast(null);
+        setToast((prev) => ({
+          ...prev,
+          show: false,
+        }));
       }, 3000);
 
       return () => clearTimeout(timer);
     }
-  }, [toast]);
+  }, [toast.show]);
 
   // Add to Cart
   const handleAddToCart = (product) => {
@@ -61,32 +68,30 @@ function App() {
     setCartItems((prevItems) => prevItems.filter((item) => item.id !== id));
   };
 
+  const showToast = (message, type = "success") => {
+    setToast({
+      message,
+      type,
+      show: true,
+    });
+  };
+
   // Add or Remove Wishlist
   const handleWishlist = (product) => {
     const isAlreadyAdded = wishlistItems.some((item) => item.id === product.id);
 
     if (isAlreadyAdded) {
-      setWishlistItems((prevItems) =>
-        prevItems.filter((item) => item.id !== product.id),
-      );
-
-      setToast({
-        message: "Product removed from wishlist",
-        type: "info",
-      });
+      setWishlistItems(wishlistItems.filter((item) => item.id !== product.id));
+      showToast("Removed from wishlist", "error");
     } else {
-      setWishlistItems((prevItems) => [...prevItems, product]);
-
-      setToast({
-        message: "Product added to wishlist successfully!",
-        type: "success",
-      });
+      setWishlistItems([...wishlistItems, product]);
+      showToast("Added to wishlist", "success");
     }
   };
 
   // Remove from Wishlist
   const handleRemoveFromWishlist = (id) => {
-    setWishlistItems((prevItems) => prevItems.filter((item) => item.id !== id));
+    setWishlistItems(wishlistItems.filter((item) => item.id !== id));
   };
 
   return (
@@ -124,14 +129,18 @@ function App() {
         onAddToCart={handleAddToCart}
       />
 
-      {toast && (
+      {toast.show && (
         <Toast
           message={toast.message}
           type={toast.type}
-          onClose={() => setToast(null)}
+          onClose={() =>
+            setToast((prev) => ({
+              ...prev,
+              show: false,
+            }))
+          }
         />
       )}
-      
     </div>
   );
 }
